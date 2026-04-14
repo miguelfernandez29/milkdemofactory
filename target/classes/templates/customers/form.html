@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="layout/header :: head">
+    <title>Customer Form</title>
+</head>
+<body>
+<nav th:replace="layout/header :: navigation"></nav>
+
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h4 class="mb-0" th:text="${mode == 'add' ? 'Add Customer' : (mode == 'edit' ? 'Edit Customer' : 'Delete Customer')}">Customer Form</h4>
+        </div>
+        <div class="card-body">
+            <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <span th:text="${error}"></span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+
+            <form th:action="${mode == 'delete' ? @{/customers/delete/{id}(id=${customer.id})} : (mode == 'edit' ? @{/customers/edit/{id}(id=${customer.id})} : @{/customers/add})}"
+                  th:object="${customer}" method="post">
+
+                <div class="row mb-3">
+                    <label for="id" class="col-sm-2 col-form-label">ID</label>
+                    <div class="col-sm-10">
+                        <input type="number" class="form-control" id="id" th:field="*{id}"
+                               th:readonly="${mode != 'add'}" required>
+                        <div class="text-danger" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="name" class="col-sm-2 col-form-label">Name</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="name" th:field="*{name}"
+                               th:readonly="${mode == 'delete'}" required>
+                        <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="addressLine1" class="col-sm-2 col-form-label">Address Line 1</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="addressLine1" th:field="*{addressLine1}"
+                               th:readonly="${mode == 'delete'}" required>
+                        <div class="text-danger" th:if="${#fields.hasErrors('addressLine1')}" th:errors="*{addressLine1}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="addressLine2" class="col-sm-2 col-form-label">Address Line 2</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="addressLine2" th:field="*{addressLine2}"
+                               th:readonly="${mode == 'delete'}" required>
+                        <div class="text-danger" th:if="${#fields.hasErrors('addressLine2')}" th:errors="*{addressLine2}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="pincode" class="col-sm-2 col-form-label">Pincode</label>
+                    <div class="col-sm-10">
+                        <input type="number" class="form-control" id="pincode" th:field="*{pincode}"
+                               th:readonly="${mode == 'delete'}" required>
+                        <div class="text-danger" th:if="${#fields.hasErrors('pincode')}" th:errors="*{pincode}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label for="phone" class="col-sm-2 col-form-label">Phone</label>
+                    <div class="col-sm-10">
+                        <input type="number" class="form-control" id="phone" th:field="*{phone}"
+                               th:readonly="${mode == 'delete'}" required>
+                        <div class="text-danger" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-10 offset-sm-2">
+                        <button type="submit" class="btn"
+                                th:classappend="${mode == 'delete' ? 'btn-danger' : 'btn-primary'}"
+                                th:text="${mode == 'delete' ? 'Confirm Delete' : 'Save'}">Save</button>
+                        <a th:href="@{/customers}" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
